@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.in -text
+*.gz binary
+*.cert -text
+*.tsv -text
+*.json -text
