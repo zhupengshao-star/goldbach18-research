@@ -14,3 +14,10 @@
 - 证书重放使用 [PySAT](https://github.com/pysathq/pysat) 的 MiniSat 2.2 接口，安装版本见 [requirements.txt](requirements.txt)。仓库不打包第三方求解器。计算结果依赖编码、检查器和运行环境的正确性，未取得形式化验收。
 
 许可范围见 [LICENSE.md](LICENSE.md)。
+
+## 12 月 18 日补充的归属与范围
+
+- [第一批公开结果](https://github.com/zhupengshao-star/goldbach18-research/tree/5c5bc53268ce2c6b7877aaa03452cd4293df2875)中的五张表沿用原文件。本次补入本组其他转移表、动作掩码、推导和可重放证书。表名保留实验编号。不同表有共同的上游构造，不能视为独立发现了原始试除算法。
+- [讨论中的模筛分析](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/9250#discussioncomment-20298795)已有高通过率反例。本次的贡献是 tri723 的具体轨迹和三组实读包含关系。[Baymax-ray 的补充](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/9250#discussioncomment-20490133)给出了跨总和计数和其他局部排除。相关结论及两张表请直接看原帖。
+- [社区的 19 态变体与穿越分析](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10349)和[右界及时间界](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/10989)是比较依据。这里公开不同的完整记录插入长度结论、翻位推导及具体机器上的复制反例。通用穿越方法、团下界、匹配、单位传播和中国剩余定理均为已有方法。
+- 另对照了 [STARDUSTLC666 的后续记录](https://github.com/STARDUSTLC666/goldbach18-research-notes/tree/f7862897a0b2c1575cf938e3a9a3ff26889b6280)、[基准机删态研究](https://github.com/lhzb2049/goldbach19-no18/tree/376d544ca56b60fbf298f922161e23f51924a103)与[零孔判素核](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10822)。本次未收录这些项目的表、附件或证明。公开资料核对有范围限制，不主张全网首创。

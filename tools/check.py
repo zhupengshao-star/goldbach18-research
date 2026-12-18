@@ -107,6 +107,21 @@ def full(cc, no_headers):
             expected = [158,9104,0 if skip else 2441,858,*results[name]]
             assert out == list(map(str,expected)), (name,out)
             print(name, *out, flush=True)
+        for folder,name,states,mode,steps,mask in (
+            ("virtual","a4best",21,0,2076883260,"3ffffffffef"),
+            ("virtual","a4pack24",24,0,731467204,"ffffffffffef"),
+            ("sync","first661",18,1,1362747122,"fefffffef"),
+            ("sync","first661",18,2,714526668,"fefdfffef")
+        ):
+            path = ROOT / "studies" / folder / (name+".in")
+            cells = list(map(int,path.read_text(encoding="ascii").split()))
+            assert len(cells)==2*states and cells.count(-1)==1
+            row = " ".join(map(str,[states,mode,*cells]))+"\n"
+            out = subprocess.check_output([str(exe)],input=row,text=True).split()
+            counts = ([158,9104,2441,858], [158,9104,0,858], [0,0,2441,0])[mode]
+            assert out == list(map(str,[*counts,steps,mask])), (name,out)
+            label = "off-domain checkpoints only" if mode==2 else "targets"
+            print(name, label, *out, flush=True)
         folder = ROOT / "proofs/four_windows"
         exe = exe.with_name("verify"+exe.suffix)
         compile_c(cc, folder/"verify.c", exe, no_headers)
@@ -125,11 +140,21 @@ def main():
     if not __debug__:
         raise SystemExit("Use Python without -O or -OO.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--full", action="store_true", help="also run the C checks")
+    parser.add_argument("--studies", action="store_true", help="run just the supplementary Python studies and checksums")
+    parser.add_argument("--full", action="store_true", help="include the supplementary studies and C checks")
     parser.add_argument("--cc", default=os.environ.get("CC"), help="GCC or Clang executable")
     parser.add_argument("--no-headers", action="store_true", help="Clang with CRT but no C headers")
     args = parser.parse_args()
     integrity()
+    if args.studies or args.full:
+        for name in ("arithmetic","sync","virtual","paths","loops","roles","edges","short","cover","pilot4"):
+            print("Replaying",name,flush=True)
+            script = ROOT / "studies" / name / "check.py"
+            opts = ["--wide"] if name == "arithmetic" else []
+            subprocess.run([sys.executable, "-B", str(script), *opts], check=True)
+        if not args.full:
+            print("PASS supplementary studies")
+            return
     test()
     validate_windows(ROOT / 'proofs/four_windows')
     for group in ["crossing", "few242", "blank15"]:
